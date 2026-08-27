@@ -1,0 +1,18 @@
+> [!WARNING]
+> This page is Work-in-Progress.
+
+The most essential actions in a data persistence library are writing and reading. While reading will be covered in a later section, we will explain how writing and committing works in this page.
+
+In cpersist, what writing does is _serialize data and load the result into the file buffer_. In simple words, it turns the data into zeros and ones ("serialization") and puts those zeros and ones into the buffer. However, we realize that, at some point, you would want to _read_ the data. This causes a problem. Let us demonstrate.
+
+Assume we have a file `myfile.bin`. Let us write & commit, say, the player's score, 3, to it. The binary representation of 3 is "00000011". The file becomes:
+```
+00000011
+```
+Now let us write & commit, say, the player's health, 8, to the file. The binary representation of 8 is "00001000". We append it to the end of the file so that our 3 doesn't disappear. Our file becomes:
+```
+00000011 00001000
+```
+Now we close the program and reopen it. Right now, _all_ the information we have is the file above. Now what if we want to load the player's score? How do we know which one it is? Is is 3, 00000011, or 8, 00001000? With our current information, there's no way to know.
+
+== continue writing later ==
