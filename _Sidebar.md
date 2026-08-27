@@ -1,4 +1,4 @@
-## Documentation
+## Wiki
 
-- [Home](Home)
-  - [Files and Buffers](Files-and-Buffers)
+**[Home](Home)**
+- [Files and Buffers](Files-and-Buffers)
