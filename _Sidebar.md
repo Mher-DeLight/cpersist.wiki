@@ -1,4 +1,6 @@
 ## Wiki
 
-**[Home](Home)**
+[Home](Home)
+
+### Editing
 - [Files and Buffers](Files-and-Buffers)
