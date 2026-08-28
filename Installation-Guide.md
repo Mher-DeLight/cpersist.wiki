@@ -19,7 +19,7 @@ target_include_directories(your_cmake_target PRIVATE ${CMAKE_SOURCE_DIR}/include
 > [!NOTE]
 > This method currently only supports x86-64 Linux only.
 
-## Latest Release (Recommended for non-Linux OSs)
+## Latest Release
 Download the `.tar.gz` that was attached to the release. In your CMake directory, make sure you have a folder called `include/`. Inside that folder, create another folder called `cpersist/` and export the `.tar.gz` there. Then, add the following in your CMakeLists.txt:
 ```cmake
 set(CMAKE_CXX_STANDARD 20)
@@ -31,7 +31,7 @@ find_package(OpenSSL REQUIRED)
 target_link_libraries(your_cmake_target PRIVATE ${CMAKE_SOURCE_DIR}/include/cpersist/src/cpersist.a OpenSSL::SSL OpenSSL::Crypto)
 target_include_directories(your_cmake_target PRIVATE ${CMAKE_SOURCE_DIR}/include/cpersist/include)
 ```
-## Install from Head
+## Install from Head (Recommended for non-Linux Operating Systems)
 Installing from Head will get you the latest updates, but it might have unstable changes that might be unsupported in future releases or commits.
 
 To install from Head, go to your project directory, and make sure you have `include/`. Then inside that folder, run:
