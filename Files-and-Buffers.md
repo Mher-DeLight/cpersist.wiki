@@ -19,3 +19,7 @@ First, we create a  `cpersist::File` object. Because of the reasons we discussed
 `file.write("number", 3);` writes the number `3` under the key "number." We will discuss `write()` functions in a later page.
 
 `file.commit();` is the important part. This line takes the file's buffer and dumps it into a file with the same name. After this function is called, a file with the name `myfile.bin` has been created and written the number `3` to. If you try opening the file, however, you will not see the number 3 directly. This is because of the way information is _serialized_. We will discuss serialization in a future chapter.
+
+***
+
+Next: [Writing and Comitting](https://github.com/Mher-DeLight/cpersist/wiki/Writing-and-Committing)
