@@ -3,3 +3,7 @@
 
 Welcome to the cpersist wiki!
 This wiki covers how cpersist works and how it is used.
+
+***
+
+Next: [Installation Guide](https://github.com/Mher-DeLight/cpersist/wiki/Installation-Guide)
