@@ -11,7 +11,7 @@ int main() {
     auto file = cpersist::File("myfile");
 
     file.write("number", 3);
-    filecommit();
+    file.commit();
 }
 ```
 First, we create a  `cpersist::File` object. Because of the reasons we discussed earlier, this does __not__ immediately create a file. Instead, it creates a _buffer_ that will later be written into a file. We call it "myfile" and not, say, "mybuffer" because, although it is indeed a buffer, it's often easier to think of it as a file.
