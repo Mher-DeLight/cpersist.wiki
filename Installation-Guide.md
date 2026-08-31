@@ -43,8 +43,14 @@ Then go to your project's CMakeLists.txt, which is on the same level as the top-
 add_subdirectory(include/cpersist)
 target_link_libraries(your_cmake_target PRIVATE cpersist
 ```
-Then in your C++ file, you can do:
+
+## Including
+In your C++ file, you can do:
 ```cpp
 #include <cpersist.h>
 ```
 Then you can use cpersist.
+
+***
+
+Next: [Files and Buffers](https://github.com/Mher-DeLight/cpersist/wiki/Files-and-Buffers)
