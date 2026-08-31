@@ -35,10 +35,9 @@ Now if we want to find the player's health, we simply get the data associated wi
 
 Now that we have understood the importance of having keys, we can see how we use `write()` in cpersist. To use write, you simply do:
 ```cpp
-SaveManager saveMgr;
-saveMgr.open("myfile");
-saveMgr.write("mynumber", 3); // the writing is done here
+auto file = cpersist::File("myfile");
+saveMgr.write("number", 3); // the writing is done here
 ```
-What this does is that it writes the number `3` and associates the key `mynumber` with it.
+What this does is that it writes the number `3` and associates the key `number` with it.
 
-== continue writing later ==
+== Not finished ==
