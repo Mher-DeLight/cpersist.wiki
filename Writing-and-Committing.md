@@ -85,4 +85,11 @@ When a `cpersist::File` is created with the same name, the data is loaded automa
 3. For data to persist across `cpersist::File` instances, their names must be the saeme.
 4. If the filenames match, `cpersist::File` automatically loads the data from its associated file.
 
+> [!NOTE]
+> When creating a file, you are allowed to choose the extension of the file that is generated on `commit()` via:
+> ```cpp
+> auto file = cpersist::File("myfile", "extension");
+> ```
+> If not passed, the extension is set to `.bin`.
+
 ← [Files and Buffers](https://github.com/Mher-DeLight/cpersist/wiki/Files-and-Buffers)
