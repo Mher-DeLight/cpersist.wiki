@@ -36,8 +36,52 @@ Now if we want to find the player's health, we simply get the data associated wi
 Now that we have understood the importance of having keys, we can see how we use `write()` in cpersist. To use write, you simply do:
 ```cpp
 auto file = cpersist::File("myfile");
-saveMgr.write("number", 3); // the writing is done here
+file.write("number", 3); // the writing is done here
 ```
-What this does is that it writes the number `3` and associates the key `number` with it.
+What this does is that it writes the number `3` and associates the key `number` with it. This does _not_ write anything into the file, only to the buffer on the memory. You can repeat this operation as many times as you want:
+```cpp
+file.write("a", 5);
+file.write("b", 3);
+file.write("c", 13);
+```
+You can also write other types.
+```cpp
+file.write("mystring", "hello");
+```
+You can use the bracket `[]` operator too.
+```cpp
+file["d"] = 15;
+file["username"] = "Alice";
+```
+All of those operations will dump this content into an in-memory buffer. To _save_ those changes such that they can be accessed with A) another session, or B) another `file` instance with the same name, you call `commit()`:
+```cpp
+file.commit();
+```
+This will dump the buffer into a file, letting the data persist regardless of the actual `file` instance now.
 
-== Not finished ==
+The process of saving now becomes:
+```cpp
+auto file = cpersist::File("myfile");
+file.write("a", 5);
+file.write("b", 2);
+file.commit();
+```
+When a `cpersist::File` is created with the same name, the data is loaded automatically. See:
+```cpp
+{
+    auto file = cpersist::File("myfile");
+    file.write("a", 5);
+    file.commit()'
+} // file is destroyed here, but because we called commit(), the data isn't.
+{
+    auto file = cpersist::File("myfile"); // the data is loaded automatically from the file
+    std::cout << file.read<int>("a") << std::endl; // prints 5
+}
+```
+`read<T>()` will be covered later. What you need to know now is:
+1. `write()` does not persist data, it only keeps it in the buffer associated with the `cpersist::File` you wrote to.
+2. `commit()` is what makes data persist across sessions and `cpersist::File` instances.
+3. For data to persist across `cpersist::File` instances, their names must be the saeme.
+4. If the filenames match, `cpersist::File` automatically loads the data from its associated file.
+
+← [Files and Buffers](https://github.com/Mher-DeLight/cpersist/wiki/Files-and-Buffers)
