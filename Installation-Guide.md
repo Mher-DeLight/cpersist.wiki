@@ -11,11 +11,15 @@ Then add the lines that the output tells you to add to your CMakeLists.txt, whic
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
-
+```
+before you define your target, and:
+```cmake
 find_package(OpenSSL REQUIRED)
 target_link_libraries(your_cmake_target PRIVATE ${CMAKE_SOURCE_DIR}/include/cpersist/src/cpersist.a OpenSSL::SSL OpenSSL::Crypto)
 target_include_directories(your_cmake_target PRIVATE ${CMAKE_SOURCE_DIR}/include/cpersist/include)
 ```
+after you define your target.
+
 > [!NOTE]
 > This method currently only supports x86-64 Linux only.
 
