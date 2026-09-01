@@ -22,4 +22,4 @@ First, we create a  `cpersist::File` object. Because of the reasons we discussed
 
 ***
 
-Next: [Writing and Comitting](https://github.com/Mher-DeLight/cpersist/wiki/Writing-and-Committing)
+← [Installation Guide](https://github.com/Mher-DeLight/cpersist/wiki/Installation-Guide) · [Writing and Committing](https://github.com/Mher-DeLight/cpersist/wiki/Writing-and-Committing) →
