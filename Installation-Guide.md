@@ -53,4 +53,4 @@ Then you can use cpersist.
 
 ***
 
-Next: [Files and Buffers](https://github.com/Mher-DeLight/cpersist/wiki/Files-and-Buffers)
+← [Home](https://github.com/Mher-DeLight/cpersist/wiki) · [Files and Buffers](https://github.com/Mher-DeLight/cpersist/wiki/Files-and-Buffers) →
