@@ -1,11 +1,12 @@
 > [!WARNING]
 > This page is Work-in-Progress.
 
+# Writing and Committing
 The most essential actions in a data persistence library are writing and reading. While reading will be covered in a later section, we will explain how writing and committing works in this page.
 
 In cpersist, what writing does is _serialize data and load the result into the file buffer_. In simple words, it turns the data into zeros and ones ("serialization") and puts those zeros and ones into the buffer. However, we realize that, at some point, you would want to _read_ the data. This causes a problem. Let us demonstrate.
 
-***
+## What are Keys and Why Use Them?
 
 Assume we have a file `myfile.bin`. Let us write & commit, say, the player's score, 3, to it. The binary representation of 3 is "00000011". The file becomes:
 ```
@@ -31,7 +32,7 @@ Let us write the player's health, 8, under the key "b", whose binary representat
 Now if we want to find the player's health, we simply get the data associated with its key, which is "b". Here, we find that this value is 00001000, which is indeed the player's health we just saved.
 
 
-***
+## Usage
 
 Now that we have understood the importance of having keys, we can see how we use `write()` in cpersist. To use write, you simply do:
 ```cpp
